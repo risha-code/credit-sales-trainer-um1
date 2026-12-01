@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кредит без паники — Sales Lab</title>
+<style>
+:root{
+  --ink:#29213b;--muted:#746d83;--lav:#8b72c8;--lav2:#eee9f8;--lav3:#d9cef0;
+  --orange:#f29a52;--orange2:#fff0e2;--bg:#f8f6fb;--white:#fff;
+  --line:#e8e2ef;--green:#2d8965;--greenbg:#e8f5ef;--red:#b44d54;--redbg:#fbecee;
+  --shadow:0 14px 40px rgba(54,37,83,.09);--radius:22px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:920px;margin:0 auto;padding:28px 20px 60px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.06em}
+.brand{display:flex;align-items:center;gap:9px}
+.brand-mark{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--lav),#b9a6e5);display:grid;place-items:center;color:white;font-weight:900}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:white;letter-spacing:0;font-weight:600}
+.hero{background:linear-gradient(135deg,#302645,#51416f);color:white;border-radius:28px;padding:34px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(242,154,82,.17);right:-80px;top:-110px}
+.eyebrow{font-size:12px;letter-spacing:.13em;font-weight:800;color:#d8c9f3;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.03;margin:14px 0 12px;max-width:600px;letter-spacing:-.04em}
+.hero p{max-width:650px;color:#f0ebf7;font-size:16px;margin:0}
+.mission{margin-top:24px;padding:16px 18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:16px;max-width:700px}
+.mission b{display:block;color:#ffc18c;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.mission span{font-size:16px;font-weight:650}
+.route{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 26px}
+.route-item{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;min-height:106px}
+.route-num{color:var(--lav);font-size:12px;font-weight:800;letter-spacing:.08em}
+.route-item strong{display:block;margin:7px 0 2px;font-size:14px}
+.route-item small{color:var(--muted)}
+.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,4vw,34px);box-shadow:var(--shadow)}
+h2{font-size:clamp(25px,4vw,34px);line-height:1.12;letter-spacing:-.03em;margin:0 0 10px}
+h3{margin:0 0 8px;font-size:19px}
+.lead{color:var(--muted);margin:0 0 24px}
+.kicker{color:var(--lav);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:9px}
+.btn{border:0;border-radius:13px;padding:13px 20px;font-weight:800;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:var(--lav);color:white;box-shadow:0 7px 16px rgba(139,114,200,.22)}
+.btn-primary:hover{background:#765db4;transform:translateY(-1px)}
+.btn-orange{background:var(--orange);color:#2d2139}
+.btn-ghost{background:var(--lav2);color:#584681}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.progress-wrap{margin:0 0 22px}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:8px}
+.progress{height:7px;border-radius:99px;background:#e9e4f0;overflow:hidden}
+.progress>span{height:100%;display:block;background:linear-gradient(90deg,var(--lav),var(--orange));border-radius:99px;transition:width .3s}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.flip-card{min-height:150px;border:1px solid var(--line);border-radius:17px;background:var(--lav2);padding:16px;text-align:left;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.flip-card:hover{transform:translateY(-2px);border-color:var(--lav)}
+.flip-card.open{background:#f2edf9;border-color:#cbbbe8}
+.flip-card .tag{font-size:11px;color:var(--lav);font-weight:800;letter-spacing:.08em}
+.flip-card .front{font-size:16px;font-weight:800;line-height:1.25}
+.flip-card .back{font-size:13px;line-height:1.4;color:#504568}
+.flip-card .hint{font-size:11px;color:var(--muted);margin-top:10px}
+.callout{background:var(--orange2);border:1px solid #f7d9bd;padding:16px;border-radius:15px;margin:18px 0}
+.callout strong{display:block;margin-bottom:4px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fff;color:var(--ink);outline:none}
+textarea:focus,input[type=text]:focus{border-color:var(--lav);box-shadow:0 0 0 3px rgba(139,114,200,.12)}
+textarea{min-height:90px;resize:vertical}
+.field{margin:16px 0}
+.field label{display:block;font-weight:750;margin-bottom:7px}
+.hinttext{font-size:12px;color:var(--muted);margin-top:6px}
+.choice-list{display:grid;gap:10px;margin:14px 0}
+.choice{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;background:white;transition:.15s}
+.choice:hover{border-color:#c6b6e5;background:#fcfaff}
+.choice.selected{border-color:var(--lav);background:var(--lav2)}
+.choice.correct-answer{border:2px solid var(--green)!important;background:var(--greenbg)!important}
+.choice.wrong-answer{border:2px solid var(--red)!important;background:var(--redbg)!important}
+.choice .answer-mark{margin-left:auto;font-size:11px;font-weight:900;color:var(--green);white-space:nowrap}
+.choice.wrong-answer .answer-mark{color:var(--red)}
+.choice input{margin-top:4px;accent-color:var(--lav);flex:0 0 auto}
+.choice span{font-size:14px}
+.scenario{background:#f7f4fb;border-left:4px solid var(--orange);padding:17px 18px;border-radius:0 14px 14px 0;margin:18px 0}
+.scenario .speaker{font-size:11px;font-weight:900;color:var(--lav);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.feedback{border-radius:14px;padding:15px 17px;margin-top:16px}
+.feedback.good{background:var(--greenbg);border:1px solid #c9e8d9}
+.feedback.bad{background:var(--redbg);border:1px solid #f0d1d5}
+.feedback strong{display:block;margin-bottom:4px}
+.feedback p{margin:0;font-size:14px}
+.hidden{display:none!important}
+.name-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.score-big{font-size:58px;line-height:1;font-weight:900;letter-spacing:-.06em;color:var(--lav)}
+.scorebar{height:9px;border-radius:99px;background:#eee9f3;overflow:hidden;margin:7px 0 16px}
+.scorebar span{display:block;height:100%;background:linear-gradient(90deg,var(--lav),var(--orange))}
+.score-row{display:flex;justify-content:space-between;gap:15px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.score-row:last-child{border:0}
+.result-note{padding:17px;border-radius:15px;background:var(--lav2);margin-top:18px}
+.small{font-size:12px;color:var(--muted)}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+.notice{font-size:13px;color:var(--muted);background:#faf9fc;border:1px dashed #d9d1e4;border-radius:13px;padding:13px 15px;margin-top:16px}
+@media(max-width:650px){
+ .app{padding:16px 13px 40px}.hero{padding:25px 22px}.route{grid-template-columns:1fr 1fr}.grid9{gap:8px}.flip-card{min-height:142px;padding:12px}.flip-card .front{font-size:14px}.flip-card .back{font-size:12px}.name-grid{grid-template-columns:1fr}.topbar{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar"><div class="brand"><span class="brand-mark">U</span><span>UMSCHOOL ONE · SALES LAB</span></div><span class="pill">Практический тренажёр</span></div>
+
+  <section id="screen-start">
+    <div class="hero">
+      <div class="eyebrow">Практика после тренинга</div>
+      <h1>Кредит<br>без паники</h1>
+      <p>Закрепи инструменты презентации и проверь, как применяешь их в разговоре с родителем.</p>
+      <div class="mission"><b>Твоя миссия</b><span>Научиться уверенно продавать на высокий чек, видеть возможности для расширения потребности клиента и не отказываться от большой суммы раньше времени.</span></div>
+    </div>
+    <div class="route">
+      <div class="route-item"><div class="route-num">01</div><strong>Сними фильтр</strong><small>9 установок</small></div>
+      <div class="route-item"><div class="route-num">02</div><strong>Забери главное</strong><small>Идеи тренинга</small></div>
+      <div class="route-item"><div class="route-num">03</div><strong>Проверь себя</strong><small>3 кейса · 100 баллов</small></div>
+      <div class="route-item"><div class="route-num">04</div><strong>Финиш</strong><small>Результат и рекомендации</small></div>
+    </div>
+    <div class="actions"><button class="btn btn-primary" onclick="show('screen-reflection')">Начать челлендж →</button></div>
+  </section>
+
+  <section id="screen-reflection" class="panel hidden">
+    <div class="kicker">Этап 01 · личная зона</div>
+    <h2>Сними фильтр</h2>
+    <p class="lead">Иногда наши собственные установки мешают увидеть возможности для клиента. Открой карточки и посмотри на ситуацию под другим углом.</p>
+    <div class="grid9" id="belief-grid"></div>
+    <div class="progress-meta" style="margin-top:14px"><span>Открыто карточек</span><span id="belief-count">0 из 9</span></div>
+    <div class="progress"><span id="belief-progress" style="width:0%"></span></div>
+    <div id="belief-finish" class="hidden">
+      <div class="callout"><strong>Твоя новая точка зрения</strong>Ты не обязан менять личное отношение к кредитам. Важно отделять свои убеждения от профессиональной задачи: честно объяснить условия и помочь семье оценить варианты.</div>
+      <div class="field"><label for="reflection-answer">Какая установка чаще всего мешает тебе продавать на высокий чек? Что попробуешь делать иначе?</label><textarea id="reflection-answer" placeholder="Ответ останется у тебя и не будет отправлен в отчёт…"></textarea><div class="hinttext">Личный ответ не передаётся и не оценивается.</div></div>
+      <div class="actions"><button class="btn btn-primary" onclick="show('screen-takeaway')">Перейти дальше →</button></div>
+    </div>
+  </section>
+
+  <section id="screen-takeaway" class="panel hidden">
+    <div class="kicker">Этап 02 · личная зона</div>
+    <h2>Забери главное</h2>
+    <p class="lead">Зафиксируй, что оказалось полезным на тренинге и что хочешь попробовать в ближайших разговорах.</p>
+    <div class="field">
+      <label>1. Что из тренинга оказалось для тебя самым полезным?</label>
+      <div class="choice-list" id="takeaway-list">
+        <label class="choice"><input type="checkbox" value="Новое понимание пользы распределения оплаты"><span>Новое понимание пользы распределения оплаты</span></label>
+        <label class="choice"><input type="checkbox" value="Семь инструментов вдохновляющей презентации"><span>Семь инструментов вдохновляющей презентации</span></label>
+        <label class="choice"><input type="checkbox" value="Работа с личными установками"><span>Работа с личными установками</span></label>
+        <label class="choice"><input type="checkbox" value="Разбор возражений"><span>Разбор возражений</span></label>
+        <label class="choice"><input type="checkbox" value="Практика с коллегами"><span>Практика с коллегами</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label>2. Какой инструмент попробуешь использовать в ближайших звонках?</label>
+      <div class="choice-list" id="tool-list">
+        <label class="choice"><input type="radio" name="tool" value="Сторителлинг"><span>Сторителлинг</span></label>
+        <label class="choice"><input type="radio" name="tool" value="Личный пример"><span>Личный пример</span></label>
+        <label class="choice"><input type="radio" name="tool" value="Метафора и образ"><span>Метафора и образ</span></label>
+        <label class="choice"><input type="radio" name="tool" value="Образ будущего"><span>Образ будущего</span></label>
+        <label class="choice"><input type="radio" name="tool" value="Контраст сценариев"><span>Контраст сценариев</span></label>
+        <label class="choice"><input type="radio" name="tool" value="Эмоциональная привязка к цели"><span>Эмоциональная привязка к цели</span></label>
+        <label class="choice"><input type="radio" name="tool" value="Смена угла зрения"><span>Смена угла зрения</span></label>
+      </div>
+      <label for="tool-application">В какой ситуации попробуешь его применить? <span class="small">(необязательно)</span></label>
+      <textarea id="tool-application" placeholder="Например: когда родитель сомневается из-за общей стоимости…"></textarea>
+    </div>
+    <div class="notice">Это личная фиксация — ответы не отправляются в отчёт.</div>
+    <div class="actions"><button class="btn btn-primary" onclick="show('screen-identity')">Перейти к практике →</button></div>
+  </section>
+
+  <section id="screen-identity" class="panel hidden">
+    <div class="kicker">Этап 03 · оценочная часть</div>
+    <h2>Переходим к практике</h2>
+    <p class="lead">Три ситуации из разговоров с родителями. Выбирай решения, которые помогают раскрыть ценность предложения, уверенно работать с высокой стоимостью и уважать выбор семьи.</p>
+    <div class="name-grid">
+      <div class="field"><label for="first-name">Имя *</label><input id="first-name" type="text" autocomplete="given-name" placeholder="Например, Анна" required></div>
+      <div class="field"><label for="last-name">Фамилия *</label><input id="last-name" type="text" autocomplete="family-name" placeholder="Например, Иванова" required></div>
+    </div>
+    <div id="name-error" class="small" style="color:var(--red);display:none">Заполни, пожалуйста, имя и фамилию.</div>
+    <div class="notice">Имя, фамилия, ответы на практические задания и результат будут сохранены для оценки навыков. Личные ответы из предыдущих блоков не передаются.</div>
+    <div class="actions"><button class="btn btn-primary" onclick="startPractice()">Начать кейсы →</button></div>
+  </section>
+
+  <section id="screen-case1" class="panel hidden">
+    <div class="progress-wrap"><div class="progress-meta"><span>Кейс 1 из 3 · Презентация высокой стоимости</span><span>25 баллов</span></div><div class="progress"><span style="width:33%"></span></div></div>
+    <h2>Большая сумма</h2>
+    <p class="lead">Мама заинтересована в занятиях по нескольким предметам. Стоимость выбранного решения — 324 000 ₽.</p>
+    <div class="scenario"><div class="speaker">Мама</div>«Ого, какая сумма! Я не рассчитывала на такие расходы».</div>
+    <div class="field"><label>Задание 1. Что ты сделаешь в первую очередь? <span class="small">10 баллов</span></label>
+      <div class="choice-list" id="c1q1">
+        <label class="choice"><input type="radio" name="c1q1" value="a"><span>Сразу предложу пакет только по одному предмету.</span></label>
+        <label class="choice"><input type="radio" name="c1q1" value="b"><span>Начну перечислять преимущества платформы.</span></label>
+        <label class="choice"><input type="radio" name="c1q1" value="c"><span>Признаю, что сумма может казаться большой, и уточню, что именно смущает маму.</span></label>
+        <label class="choice"><input type="radio" name="c1q1" value="d"><span>Сразу расскажу про кредит на 24 месяца.</span></label>
+      </div>
+    </div>
+    <div class="field"><label>Задание 2. Выбери удачные элементы презентации. <span class="small">15 баллов · несколько ответов</span></label>
+      <div class="choice-list" id="c1q2">
+        <label class="choice"><input type="checkbox" value="a"><span>Показать ежемесячный платёж при выбранном сроке.</span></label>
+        <label class="choice"><input type="checkbox" value="b"><span>Назвать кредит обычной рассрочкой, чтобы не пугать клиента.</span></label>
+        <label class="choice"><input type="checkbox" value="c"><span>Объяснить, кто оплачивает проценты и какова сумма для клиента.</span></label>
+        <label class="choice"><input type="checkbox" value="d"><span>Сказать, что все родители так оформляют.</span></label>
+        <label class="choice"><input type="checkbox" value="e"><span>Предложить сравнить разные сроки и оценить комфортный платёж.</span></label>
+      </div>
+    </div>
+    <div id="c1-feedback" class="feedback hidden"></div>
+    <div class="actions"><button class="btn btn-primary" id="c1-check" onclick="checkCase1()">Проверить ответы</button><button class="btn btn-ghost hidden" id="c1-next" onclick="show('screen-case2')">Следующий кейс →</button></div>
+  </section>
+
+  <section id="screen-case2" class="panel hidden">
+    <div class="progress-wrap"><div class="progress-meta"><span>Кейс 2 из 3 · Работа с возражением</span><span>30 баллов</span></div><div class="progress"><span style="width:66%"></span></div></div>
+    <h2>«Я принципиально против кредитов»</h2>
+    <p class="lead">Мама заинтересована в обучении, но не хочет рассматривать кредитный продукт.</p>
+    <div class="scenario"><div class="speaker">Мама</div>«Нет, я принципиально против кредитов. Не хочу никаких долгов».</div>
+    <div class="field"><label>Задание 1. Выбери две наиболее подходящие реакции. <span class="small">15 баллов</span></label>
+      <div class="choice-list" id="c2q1">
+        <label class="choice"><input type="checkbox" value="a"><span>«Но ведь компания оплачивает проценты, поэтому для вас это выгоднее обычного кредита».</span></label>
+        <label class="choice"><input type="checkbox" value="b"><span>«Понимаю вас. Подскажите, вы в целом не рассматриваете кредитные продукты или вас смущают конкретные условия?»</span></label>
+        <label class="choice"><input type="checkbox" value="c"><span>«Тогда давайте сразу посмотрим более дешёвый пакет».</span></label>
+        <label class="choice"><input type="checkbox" value="d"><span>«Понимаю вашу позицию. Давайте разберёмся, какие условия кредитного продукта для вас неприемлемы, и посмотрим, какие решения вообще доступны в вашей ситуации».</span></label>
+        <label class="choice"><input type="checkbox" value="e"><span>«Если не начать сейчас, ребёнок может не успеть подготовиться».</span></label>
+      </div>
+    </div>
+    <div class="scenario"><div class="speaker">Мама — продолжение</div>«Я просто не понимаю, зачем оформлять кредит, если можно платить постепенно».</div>
+    <div class="field"><label>Задание 2. Что важно объяснить в первую очередь? <span class="small">15 баллов</span></label>
+      <div class="choice-list" id="c2q2">
+        <label class="choice"><input type="radio" name="c2q2" value="a"><span>Что это именно банковский кредит, как устроена оплата процентов компанией и какая сумма предусмотрена для клиента.</span></label>
+        <label class="choice"><input type="radio" name="c2q2" value="b"><span>Почему лучше сразу оформить кредит на 24 месяца.</span></label>
+        <label class="choice"><input type="radio" name="c2q2" value="c"><span>Что кредит выгоднее обычной оплаты для любого клиента.</span></label>
+        <label class="choice"><input type="radio" name="c2q2" value="d"><span>Что можно не вдаваться в детали, потому что проценты оплачивает компания.</span></label>
+      </div>
+    </div>
+    <div class="scenario"><div class="speaker">Мама — финальная реплика</div>«Всё равно не хочу. Давайте без кредита».</div>
+    <div class="field"><label>Задание 3. Какой следующий шаг будет профессиональным? <span class="small">Вопрос без дополнительных баллов — проверка понимания</span></label>
+      <div class="choice-list" id="c2q3">
+        <label class="choice"><input type="radio" name="c2q3" value="a"><span>Признать решение родителя и продолжить обсуждение только тех вариантов, которые действительно доступны.</span></label>
+        <label class="choice"><input type="radio" name="c2q3" value="b"><span>Продолжить убеждать, пока родитель не согласится.</span></label>
+        <label class="choice"><input type="radio" name="c2q3" value="c"><span>Сразу предложить самый дешёвый продукт, не выясняя задачу.</span></label>
+        <label class="choice"><input type="radio" name="c2q3" value="d"><span>Сказать, что без кредита обучение невозможно.</span></label>
+      </div>
+    </div>
+    <div id="c2-feedback" class="feedback hidden"></div>
+    <div class="actions"><button class="btn btn-primary" id="c2-check" onclick="checkCase2()">Проверить ответы</button><button class="btn btn-ghost hidden" id="c2-next" onclick="show('screen-case3')">Следующий кейс →</button></div>
+  </section>
+
+  <section id="screen-case3" class="panel hidden">
+    <div class="progress-wrap"><div class="progress-meta"><span>Кейс 3 из 3 · Развитие потребности</span><span>35 баллов</span></div><div class="progress"><span style="width:100%"></span></div></div>
+    <h2>«Нам достаточно одного предмета»</h2>
+    <p class="lead">Мама обратилась за математикой для ребёнка, который учится в 8 классе. В разговоре выяснилось, что есть сложности также с русским языком и физикой. Пока мама рассматривает только математику.</p>
+    <div class="scenario"><div class="speaker">Мама</div>«Давайте пока только математику. Не хочу сразу тратить деньги на всё подряд».</div>
+    <div class="field"><label>Задание 1. Какую стратегию выбрать? <span class="small">10 баллов</span></label>
+      <div class="choice-list" id="c3q1">
+        <label class="choice"><input type="radio" name="c3q1" value="a"><span>Согласиться и больше не поднимать тему других предметов.</span></label>
+        <label class="choice"><input type="radio" name="c3q1" value="b"><span>Предложить сразу все три предмета, потому что так выгоднее.</span></label>
+        <label class="choice"><input type="radio" name="c3q1" value="c"><span>Выяснить глубину сложностей по другим предметам и помочь маме оценить, нужна ли дополнительная поддержка.</span></label>
+        <label class="choice"><input type="radio" name="c3q1" value="d"><span>Предложить скидку при покупке трёх предметов.</span></label>
+      </div>
+    </div>
+    <div class="field"><label>Задание 2. Какие аргументы помогут раскрыть ценность комплексного решения? <span class="small">15 баллов · несколько ответов</span></label>
+      <div class="choice-list" id="c3q2">
+        <label class="choice"><input type="checkbox" value="a"><span>Показать, как поддержка по нескольким предметам может закрывать выявленные учебные задачи ребёнка.</span></label>
+        <label class="choice"><input type="checkbox" value="b"><span>Сказать, что три предмета всегда выгоднее одного.</span></label>
+        <label class="choice"><input type="checkbox" value="c"><span>Объяснить, как можно организовать обучение и нагрузку по каждому предмету.</span></label>
+        <label class="choice"><input type="checkbox" value="d"><span>Предложить дополнительные предметы только ради увеличения суммы покупки.</span></label>
+        <label class="choice"><input type="checkbox" value="e"><span>Уточнить приоритеты семьи и вместе определить, какие предметы действительно стоит включить.</span></label>
+      </div>
+    </div>
+    <div class="scenario"><div class="speaker">Мама — продолжение</div>«Но если взять сразу три предмета, сумма получается очень большой».</div>
+    <div class="field"><label>Задание 3. Как лучше продолжить разговор? <span class="small">10 баллов</span></label>
+      <div class="choice-list" id="c3q3">
+        <label class="choice"><input type="radio" name="c3q3" value="a"><span>Сразу предложить отказаться от двух предметов.</span></label>
+        <label class="choice"><input type="radio" name="c3q3" value="b"><span>Уточнить, какие учебные сложности и предметы сейчас наиболее важны семье, объяснить, что индивидуальная программа будет составлена репетитором после начала занятий, и затем обсудить финансовую сторону выбранного решения.</span></label>
+        <label class="choice"><input type="radio" name="c3q3" value="c"><span>Сказать, что на образовании ребёнка нельзя экономить.</span></label>
+        <label class="choice"><input type="radio" name="c3q3" value="d"><span>Обещать, что результат точно будет лучше, если купить три предмета.</span></label>
+      </div>
+    </div>
+    <div id="c3-feedback" class="feedback hidden"></div>
+    <div class="actions"><button class="btn btn-primary" id="c3-check" onclick="checkCase3()">Проверить ответы</button><button class="btn btn-ghost hidden" id="c3-next" onclick="show('screen-compliance')">Завершить практику →</button></div>
+  </section>
+
+  <section id="screen-compliance" class="panel hidden">
+    <div class="kicker">Финальная проверка · 10 баллов</div>
+    <h2>Не перепутай условия</h2>
+    <p class="lead">Выбери все корректные утверждения о кредитном продукте.</p>
+    <div class="choice-list" id="cq">
+      <label class="choice"><input type="checkbox" value="a"><span>Это банковский кредит, решение об одобрении принимает банк.</span></label>
+      <label class="choice"><input type="checkbox" value="b"><span>Клиенту не нужно сообщать, что оформляется кредит, поскольку проценты оплачивает компания.</span></label>
+      <label class="choice"><input type="checkbox" value="c"><span>При соблюдении условий договора сумма для клиента не увеличивается относительно согласованной стоимости обучения.</span></label>
+      <label class="choice"><input type="checkbox" value="d"><span>При досрочном погашении клиент может заплатить меньше за счёт сокращения процентов по условиям банка.</span></label>
+      <label class="choice"><input type="checkbox" value="e"><span>Кредит одобрят каждому гражданину РФ старше 18 лет.</span></label>
+    </div>
+    <div id="cq-feedback" class="feedback hidden"></div>
+    <div class="actions"><button class="btn btn-primary" id="cq-check" onclick="checkCompliance()">Проверить и увидеть результат →</button></div>
+  </section>
+
+  <section id="screen-result" class="panel hidden">
+    <div class="kicker">Этап 04 · результат</div>
+    <div id="result-status"></div>
+    <div class="score-big" id="score-number">0</div>
+    <div class="small">из 100 баллов</div>
+    <div class="scorebar"><span id="score-fill" style="width:0%"></span></div>
+    <div id="score-rows"></div>
+    <div class="result-note" id="result-recommendation"></div>
+    <div class="notice" id="submit-status">Результат готов. Подключение к таблице пока не настроено: можно скачать отчёт и передать его ответственному за обучение.</div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="downloadReport()">Скачать результат</button>
+      <button class="btn btn-orange" onclick="retry()">Пройти ещё раз</button>
+    </div>
+    <div class="small" style="margin-top:14px">Личные ответы из первых двух этапов не включены в отчёт.</div>
+  </section>
+  <div class="footer">UMSCHOOL ONE · SALES LAB · Практика и развитие навыков</div>
+</div>
+<script>
+const beliefs=[
+["Кредит — это зло","Кредит — финансовый инструмент. Важно оценивать условия, риски и возможности конкретной семьи."],
+["300 тысяч — слишком большая сумма","Общая стоимость не равна единовременному платежу. Можно обсудить разные варианты распределения оплаты."],
+["Не хочу загонять родителей в долги","Я не принимаю решение за семью. Я честно объясняю условия и помогаю оценить варианты."],
+["Родители не любят кредиты","Не стоит додумывать за клиента. Лучше выяснить его отношение и причины сомнений."],
+["Если дорого — предложу пакет дешевле","Сначала нужно понять, что именно не подходит: общая сумма, размер платежа или ценность предложения."],
+["Кредит сложно объяснять","Сложную механику можно объяснить простыми словами: кто выдаёт кредит, кто оплачивает проценты и сколько платит клиент."],
+["Вдруг клиент не сможет платить?","Важно не оценивать платёжеспособность за клиента, а помочь ему разобраться в графике и принять взвешенное решение."],
+["Лучше не предлагать, чтобы не получить отказ","Если не рассказать о варианте, клиент не сможет его рассмотреть. Предложить — не значит навязать."],
+["Сначала попробуем продать дешёвый пакет","Не стоит ограничивать выбор раньше времени. Сначала выясняем задачу семьи и показываем подходящее решение."]
+];
+let opened=new Set(),attempt=1,identity={},scores={c1:0,c2:0,c3:0,compliance:0},answers={};
+const GOOGLE_SHEETS_URL="https://script.google.com/a/macros/umschool.ru/s/AKfycbwrNO3ZvSsJminG_A83l-GuCteXR1Hh_Fe0D1_P8sp75R2aaNqTQNTB4JLMa9Dri5g/exec";
+let submittedThisAttempt=false;
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll("section[id^='screen-']").forEach(s=>s.classList.add("hidden"));$(id).classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+function renderBeliefs(){
+  $("belief-grid").innerHTML=beliefs.map((b,i)=>`<button class="flip-card" id="belief-${i}" onclick="flipBelief(${i})"><span class="tag">КАРТОЧКА ${String(i+1).padStart(2,"0")}</span><span class="front">${b[0]}</span><span class="hint">Нажми, чтобы открыть ↗</span></button>`).join("");
+}
+function flipBelief(i){
+ if(opened.has(i))return;opened.add(i);
+ const el=$("belief-"+i);el.classList.add("open");
+ el.innerHTML=`<span class="tag">ДРУГОЙ ВЗГЛЯД</span><span class="back">${beliefs[i][1]}</span><span class="hint">Карточка открыта ✓</span>`;
+ $("belief-count").textContent=`${opened.size} из 9`;$("belief-progress").style.width=(opened.size/9*100)+"%";
+ if(opened.size===9)$("belief-finish").classList.remove("hidden");
+}
+function startPractice(){
+ const first=$("first-name").value.trim(),last=$("last-name").value.trim();
+ if(!first||!last){$("name-error").style.display="block";return;}
+ $("name-error").style.display="none";identity={firstName:first,lastName:last};show("screen-case1");
+}
+function checked(id){return [...document.querySelectorAll(`#${id} input:checked`)].map(x=>x.value).sort()}
+function radio(name){return document.querySelector(`input[name="${name}"]:checked`)?.value||""}
+function sameSet(actual,expected){return actual.length===expected.length && expected.every(v=>actual.includes(v))}
+function multiScore(id,expected,maxPoints){
+  const selected=checked(id),correct=expected.slice();
+  const per=Math.round(maxPoints/correct.length);
+  let points=0;
+  correct.forEach(v=>{if(selected.includes(v))points+=per;});
+  const wrong=selected.filter(v=>!correct.includes(v)).length;
+  points=Math.max(0,Math.min(maxPoints,points-wrong*per));
+  // If every correct option is selected and no distractors are selected, award full score.
+  if(sameSet(selected,correct))points=maxPoints;
+  highlight(id,correct);
+  return points;
+}
+function highlight(id,correctValues){
+  document.querySelectorAll(`#${id} .choice`).forEach(label=>{
+    const input=label.querySelector("input"),isCorrect=correctValues.includes(input.value);
+    label.classList.remove("correct-answer","wrong-answer");
+    const old=label.querySelector(".answer-mark");if(old)old.remove();
+    if(isCorrect){label.classList.add("correct-answer");const mark=document.createElement("span");mark.className="answer-mark";mark.textContent="Верно";label.appendChild(mark);}
+    else if(input.checked){label.classList.add("wrong-answer");const mark=document.createElement("span");mark.className="answer-mark";mark.textContent="Лишний вариант";label.appendChild(mark);}
+  });
+}
+function highlightRadio(name,correctValue){
+  const labels=[...document.querySelectorAll(`input[name="${name}"]`)].map(input=>input.closest(".choice"));
+  labels.forEach(label=>{
+    const input=label.querySelector("input");label.classList.remove("correct-answer","wrong-answer");
+    const old=label.querySelector(".answer-mark");if(old)old.remove();
+    if(input.value===correctValue){label.classList.add("correct-answer");const mark=document.createElement("span");mark.className="answer-mark";mark.textContent="Верно";label.appendChild(mark);}
+    else if(input.checked){label.classList.add("wrong-answer");const mark=document.createElement("span");mark.className="answer-mark";mark.textContent="Не лучший выбор";label.appendChild(mark);}
+  });
+}
+function feedback(id,good,title,msg){const el=$(id);el.className="feedback "+(good?"good":"bad");el.innerHTML=`<strong>${title}</strong><p>${msg}</p>`;el.classList.remove("hidden");}
+function lock(id){document.querySelectorAll(`#${id} input`).forEach(x=>x.disabled=true)}
+function checkCase1(){
+ const q1=radio("c1q1"),q2=checked("c1q2");
+ if(!q1||q2.length===0){alert("Ответь на оба задания, чтобы продолжить.");return;}
+ const p1=q1==="c"?10:0,p2=multiScore("c1q2",["a","c","e"],15);highlightRadio("c1q1","c");scores.c1=p1+p2;answers.c1={first:q1,second:q2.join(","),score:scores.c1};
+ feedback("c1-feedback",scores.c1===25,"Результат: "+scores.c1+"/25",`Первый шаг — разобраться в причине сомнения. В презентации важны конкретика, прозрачность и совместный выбор. ${p1?"Первое задание выполнено верно.":"В первом задании лучше сначала уточнить причину сомнения."} ${p2?"Набор элементов выбран верно.":"Во втором задании правильная комбинация: показать платёж, честно объяснить условия и предложить сравнить сроки."}`);
+ lock("c1q1");lock("c1q2");$("c1-check").classList.add("hidden");$("c1-next").classList.remove("hidden");
+}
+function checkCase2(){
+ const q1=checked("c2q1"),q2=radio("c2q2"),q3=radio("c2q3");
+ if(q1.length===0||!q2||!q3){alert("Ответь на все задания, чтобы продолжить.");return;}
+ const p1=multiScore("c2q1",["b","d"],15),p2=q2==="a"?15:0;highlightRadio("c2q2","a");highlightRadio("c2q3","a");scores.c2=p1+p2;answers.c2={first:q1.join(","),second:q2,third:q3,score:scores.c2};
+ const q3msg=q3==="a"?"Ты признал решение родителя и не стал давить.":"Важно признать решение родителя и обсуждать только те варианты, которые действительно доступны.";
+ feedback("c2-feedback",scores.c2===30,"Результат: "+scores.c2+"/30",`${p1?"Ты верно выбрал уточнение позиции и предложение сравнить варианты.":"Сильная стратегия начинается с признания позиции клиента и уточнения причины."} ${p2?"Ты выбрал объяснение механики продукта.":"Важно прямо объяснить, что это банковский кредит, кто оплачивает проценты и какова сумма для клиента. Не нужно придумывать альтернативный способ оплаты напрямую компании."} ${q3msg}`);
+ lock("c2q1");lock("c2q2");lock("c2q3");$("c2-check").classList.add("hidden");$("c2-next").classList.remove("hidden");
+}
+function checkCase3(){
+ const q1=radio("c3q1"),q2=checked("c3q2"),q3=radio("c3q3");
+ if(!q1||q2.length===0||!q3){alert("Ответь на все задания, чтобы продолжить.");return;}
+ const p1=q1==="c"?10:0,p2=multiScore("c3q2",["a","c","e"],15),p3=q3==="b"?10:0;highlightRadio("c3q1","c");highlightRadio("c3q3","b");scores.c3=p1+p2+p3;answers.c3={first:q1,second:q2.join(","),third:q3,score:scores.c3};
+ feedback("c3-feedback",scores.c3===35,"Результат: "+scores.c3+"/35",`${p1?"Ты выбрал исследование потребности.":"Сначала нужно понять, насколько значимы сложности по другим предметам. Не следует заранее обещать конкретный состав программы: её персонально определяет репетитор после начала занятий."} ${p2?"Аргументы подобраны верно.":"Важно раскрыть потенциальную пользу поддержки по нескольким предметам, если она действительно нужна ребёнку, не обещая заранее конкретный состав программы."} ${p3?"Ты сохранил ценность предложения и предложил обсудить варианты.":"Не нужно автоматически сокращать предложение или давить на родителя."}`);
+ lock("c3q1");lock("c3q2");lock("c3q3");$("c3-check").classList.add("hidden");$("c3-next").classList.remove("hidden");
+}
+function checkCompliance(){
+ const q=checked("cq");if(q.length===0){alert("Выбери ответы.");return;}
+ scores.compliance=multiScore("cq",["a","c","d"],10);answers.compliance={selected:q.join(","),score:scores.compliance};
+ feedback("cq-feedback",scores.compliance===10,"Результат: "+scores.compliance+"/10",scores.compliance===10?"Все три утверждения выбраны верно. Важно прямо говорить, что это банковский кредит, и не обещать гарантированного одобрения.":"Корректные утверждения: банковский кредит с решением банка; сумма для клиента не увеличивается при соблюдении условий; досрочное погашение может уменьшить проценты по правилам банка.");
+ lock("cq");$("cq-check").classList.add("hidden");
+ setTimeout(renderResult,900);
+}
+function renderResult(){
+ const total=scores.c1+scores.c2+scores.c3+scores.compliance;
+ $("score-number").textContent=total;$("score-fill").style.width=total+"%";
+ const status=total>=80?"Навык закреплён":total>=60?"Есть зоны роста":"Рекомендуется повторить практику";
+ $("result-status").innerHTML=`<h2>${status}</h2><p class="lead">${identity.firstName}, твой результат по практической части:</p>`;
+ $("score-rows").innerHTML=[
+ ["Презентация высокой стоимости",scores.c1,25],
+ ["Работа с возражением по кредиту",scores.c2,30],
+ ["Развитие потребности и высокий чек",scores.c3,35],
+ ["Корректность условий",scores.compliance,10]
+ ].map(r=>`<div class="score-row"><span>${r[0]}</span><strong>${r[1]} / ${r[2]}</strong></div>`).join("");
+ let rec=total>=80?"Ты умеешь сохранять ценность предложения и корректно обсуждать способы оплаты. Продолжай применять выбранные инструменты в звонках.":total>=60?"Обрати внимание на блоки с наименьшим результатом. Повтори разбор соответствующих кейсов и попробуй ещё раз.":"Рекомендуем вернуться к материалам тренинга и повторно пройти практические кейсы. Начни с разбора причин сомнений клиента и развития его потребности.";
+ if(scores.compliance===0)rec+=" Отдельно повтори условия кредитного продукта: прозрачность и точность здесь обязательны.";
+ $("result-recommendation").innerHTML="<strong>Рекомендация</strong><br>"+rec;
+ $("submit-status").textContent="Отправляем результат в корпоративную таблицу…";
+ show("screen-result");
+ sendToGoogleSheets();
+}
+function sendToGoogleSheets(){
+ if(submittedThisAttempt)return;
+ submittedThisAttempt=true;
+ try{
+  const payload=JSON.stringify(reportObject());
+  let frame=document.getElementById("sheets-submit-frame");
+  if(!frame){
+   frame=document.createElement("iframe");
+   frame.name="sheets-submit-frame";
+   frame.id="sheets-submit-frame";
+   frame.style.display="none";
+   document.body.appendChild(frame);
+  }
+  const form=document.createElement("form");
+  form.method="POST";
+  form.action=GOOGLE_SHEETS_URL;
+  form.target=frame.name;
+  form.style.display="none";
+  const field=document.createElement("input");
+  field.type="hidden";
+  field.name="payload";
+  field.value=payload;
+  form.appendChild(field);
+  document.body.appendChild(form);
+  form.submit();
+  form.remove();
+  $("submit-status").textContent="Форма отправлена в Google Sheets. Проверь, пожалуйста, что строка появилась на вкладке «Результаты». Если её нет, сообщи мне — проверим подключение.";
+ }catch(error){
+  submittedThisAttempt=false;
+  $("submit-status").textContent="Не удалось отправить результат автоматически. Нажми «Скачать результат», чтобы сохранить отчёт, и сообщи об ошибке.";
+  console.error("Google Sheets submission failed:",error);
+ }
+}
+function reportObject(){
+ return {name:identity.firstName,surname:identity.lastName,attempt,completedAt:new Date().toISOString(),total:scores.c1+scores.c2+scores.c3+scores.compliance,pass:scores.c1+scores.c2+scores.c3+scores.compliance>=80,scores,answers,personalReflectionIncluded:false};
+}
+function downloadReport(){
+ const blob=new Blob([JSON.stringify(reportObject(),null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`sales-lab-${identity.lastName}-${identity.firstName}-attempt-${attempt}.json`;a.click();URL.revokeObjectURL(a.href);
+}
+function retry(){
+ attempt++;submittedThisAttempt=false;scores={c1:0,c2:0,c3:0,compliance:0};answers={};
+
+ // Сбрасываем ответы и блокировки.
+ document.querySelectorAll("input").forEach(x=>{
+  x.checked=false;
+  x.disabled=false;
+ });
+
+ // Убираем цветовую подсветку правильных и неправильных вариантов,
+ // подписи «Верно» / «Лишний вариант» и выделение выбранных ответов.
+ document.querySelectorAll(".choice").forEach(label=>{
+  label.classList.remove("correct-answer","wrong-answer","selected");
+  const mark=label.querySelector(".answer-mark");
+  if(mark)mark.remove();
+ });
+
+ // Скрываем обратную связь предыдущей попытки.
+ ["c1-feedback","c2-feedback","c3-feedback","cq-feedback"].forEach(id=>{
+  $(id).classList.add("hidden");
+  $(id).innerHTML="";
+ });
+
+ // Возвращаем кнопки проверки и навигации в исходное состояние.
+ ["c1-check","c2-check","c3-check","cq-check"].forEach(id=>$(id).classList.remove("hidden"));
+ ["c1-next","c2-next","c3-next"].forEach(id=>$(id).classList.add("hidden"));
+
+ show("screen-case1");
+}
+document.addEventListener("change",e=>{if(e.target.matches(".choice input")){const label=e.target.closest(".choice");if(e.target.type==="radio"){document.querySelectorAll(`input[name="${e.target.name}"]`).forEach(x=>x.closest(".choice")?.classList.remove("selected"));}label.classList.toggle("selected",e.target.checked);}});
+renderBeliefs();
+</script>
+</body>
+</html>
